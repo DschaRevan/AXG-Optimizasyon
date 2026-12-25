@@ -2,10 +2,14 @@
 
 HOI4 çok oyunculu lobilerde bilgisayarın ve internetin oyuna yetişip yetişmediğini ölçer, yetişmiyorsa ne yapacağını sırayla söyler. Windows 10 ve 11 içindir.
 
-- **AXG.exe:** oyuncular için.
-- **AXG-Host.exe:** yalnız host için. Aynı program, üstüne lobi ekranı ve güvenilirlik testi.
+## İndir
 
-Kurulum yok. Exe'yi indirip açman yeter.
+| Dosya | Kim için |
+|---|---|
+| [**AXG.exe**](https://github.com/DschaRevan/AXG-Optimizasyon/raw/main/AXG.exe) | Oyuncular |
+| [**AXG-Host.exe**](https://github.com/DschaRevan/AXG-Optimizasyon/raw/main/AXG-Host.exe) | Yalnız host. Aynı program, üstüne lobi ekranı ve güvenilirlik testi |
+
+Kurulum yok. İndirip açman yeter.
 
 ## Ne yapar
 - İnterneti ve oyun hızını ölçer.
@@ -25,7 +29,7 @@ Kurulum yok. Exe'yi indirip açman yeter.
 Pencereyi Windows'un WebView2 bileşeni çizer.
 
 ## İndirdiğin dosya doğru mu
-Exe'ler bu depodaki koddan GitHub'da derlenir. İndirme sayfasındaki parmak iziyle karşılaştır:
+Exe'ler bu depodaki koddan GitHub'da derlenir. Parmak izini [SHA256.txt](SHA256.txt) ile karşılaştır:
 
     certutil -hashfile AXG.exe SHA256
 

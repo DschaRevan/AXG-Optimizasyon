@@ -1,5 +1,5 @@
 # Exe'ler yalnız bu depodaki koddan, GitHub'ın kendi makinesinde derlenir.
-# main'e her gönderimde src/main.cpp içindeki SURUM için taslak indirme sayfası hazırlanır ya da güncellenir.
+# main'e her gönderimde exe'ler ana sayfadaki yerinde yenilenir; src/main.cpp içindeki SURUM için taslak indirme sayfası hazırlanır ya da güncellenir.
 # Yayına elle alınır; yayınlanmış bir sürümün dosyalarına bir daha dokunulmaz.
 name: derle
 on:
@@ -24,6 +24,16 @@ jobs:
         run: mkdir -p cikti && bash derle.sh
       - name: Parmak izi
         run: cd cikti && sha256sum AXG.exe AXG-Host.exe | tee SHA256.txt | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Exe'leri deponun ana sayfasına koy
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp cikti/AXG.exe cikti/AXG-Host.exe cikti/SHA256.txt .
+          git add AXG.exe AXG-Host.exe SHA256.txt
+          if git diff --cached --quiet; then echo "Exe'ler zaten güncel."; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Exe'ler ${GITHUB_SHA:0:7} kodundan derlendi"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
       - name: Taslak indirme sayfası
         if: github.event_name == 'push'
         env:
