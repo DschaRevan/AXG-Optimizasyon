@@ -1,0 +1,6 @@
+* text=auto eol=lf
+test/ornek_* -text
+*.dll binary
+*.ico binary
+*.png binary
+*.woff2 binary

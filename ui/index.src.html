@@ -1,0 +1,299 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>/*AD*/</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:">
+<style>
+/*FONTLAR*/
+:root{--zemin:#000;--panel:#121416;--ust:#1a1d20;--cizgi:#2d3135;--yazi:#d8dbde;--sonuk:#a0a6ac;--gumus:#f2f4f5;--altin:#c2a162;--S:#f2f4f5;--A:#d3d8dc;--B:#d9bd80;--C:#e0903f;--D:#e2604f}
+*{box-sizing:border-box}html,body{height:100%;margin:0}[hidden]{display:none!important}
+body{background:var(--zemin);color:var(--yazi);font:400 14.5px/1.45 "Sofia Sans","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow:hidden;user-select:none;cursor:default}
+button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--altin);outline-offset:2px}
+#uyg{height:100%;display:grid;grid-template-rows:auto auto auto 1fr auto}
+header{display:flex;align-items:center;gap:12px;padding:9px 16px 5px}header svg{width:34px;height:34px;flex:none}header b{font:600 19px/1 Besley,serif;color:var(--gumus)}header .oyun{margin-left:auto;color:var(--altin)}
+nav{display:flex;padding:0 16px;border-bottom:1px solid var(--cizgi)}
+nav button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 14px 8px;color:var(--sonuk);cursor:pointer;white-space:nowrap}nav button:hover{color:var(--gumus)}nav button[aria-selected=true]{color:var(--gumus);border-color:var(--altin);font-weight:600}
+.amac{padding:12px 16px 2px}.amac h1{font:600 20px/1.2 Besley,serif;color:var(--gumus);margin:0 0 3px}.amac p{margin:0;color:var(--sonuk);max-width:none}
+main{display:grid;gap:10px;padding:10px 16px;min-height:0}
+main.durum{grid-template-columns:1.12fr 1fr}main.olc{grid-template-columns:1fr 1fr}main.duzelt{grid-template-columns:1.35fr 1fr}main.rp{grid-template-columns:1fr 1.15fr}main.deger{grid-template-columns:1fr 1.25fr}main.lobi{grid-template-columns:.72fr 1.6fr}main.guven{grid-template-columns:minmax(270px,3fr) 7fr}
+section{background:var(--panel);border:1px solid var(--cizgi);display:flex;flex-direction:column;min-height:0;min-width:0}
+h2{font:600 15px/1 "Sofia Sans","Segoe UI",sans-serif;margin:0;padding:11px 14px;border-bottom:1px solid var(--cizgi);color:var(--gumus);background:var(--ust);display:flex;gap:10px}h2 small{font-weight:400;font-size:13px;color:var(--sonuk);margin-left:auto}
+.ic{padding:13px 14px;overflow:auto;flex:1;min-height:0}.ic::-webkit-scrollbar{width:10px}.ic::-webkit-scrollbar-thumb{background:#3a3f44;border:3px solid var(--panel)}
+p{margin:0 0 8px;max-width:70ch}h3{margin:0;font-size:15px;font-weight:600;color:var(--gumus)}h3.alt{margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--cizgi)}h3.alt:first-child{margin-top:0;padding-top:0;border:0}
+.sonuk{color:var(--sonuk)}.kck{font-size:13px}
+.d{background:var(--ust);border:1px solid #454b50;border-radius:2px;padding:6px 13px;cursor:pointer}.d:hover:not(:disabled){border-color:#7c848b;color:var(--gumus)}.d:disabled{opacity:.42;cursor:default}
+.d.ana{background:var(--altin);border-color:var(--altin);color:#120e05;font-weight:600}.d.ana:hover:not(:disabled){background:#d4b578;color:#120e05}
+.dug{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.bag{background:none;border:0;padding:0;color:var(--altin);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.S{color:var(--S)}.A{color:var(--A)}.B{color:var(--B)}.C{color:var(--C)}.D{color:var(--D)}.v0{color:var(--A)}.v1{color:var(--B)}.v2{color:var(--D)}
+/* hüküm */
+.hukum{display:grid;grid-template-columns:86px 1fr;gap:4px 16px;align-items:start;padding-bottom:14px;border-bottom:1px solid var(--cizgi)}.hukum .harf{font:700 74px/.95 Besley,serif;text-align:center}.hukum .harf.yok{color:#555b60}.hukum h3{font:600 23px/1.2 Besley,serif;margin:2px 0 6px}
+.kisa{display:grid;grid-template-columns:30px 1fr auto;gap:4px 12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--cizgi)}.kisa .harf{font:700 25px/1 Besley,serif;text-align:center}.kisa p{margin:1px 0 0;color:var(--sonuk)}.kisa+h3.alt{margin-top:0;border:0}
+/* emir */
+.yapilan{border:1px solid var(--cizgi);background:#000;padding:10px 12px;margin:0 0 16px}.yapilan div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}.yapilan .d{flex:none}
+.emir{display:grid;grid-template-columns:30px 1fr;gap:0 12px;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--cizgi)}.emir:last-child{border:0;margin:0}.emir .no{font:700 21px/1.1 Besley,serif;color:var(--altin);text-align:right}.emir h3{font-size:16px;margin-bottom:3px}.emir p{margin:0 0 4px}.emir ol{margin:8px 0 0;padding:10px 12px 10px 32px;background:#000;border:1px solid var(--cizgi)}.emir li{margin:3px 0;max-width:66ch}
+.bitti p{margin:0 0 4px;color:var(--sonuk)}
+/* ölçüm */
+ol.adim{margin:0 0 12px;padding-left:22px}ol.adim li{margin:4px 0;max-width:62ch}
+.canli{border:1px solid var(--cizgi);background:#000;padding:13px 15px;margin:4px 0 12px}.canli .buyuk{font:600 25px/1.15 "Sofia Sans","Segoe UI",sans-serif;color:var(--gumus)}.canli p{margin:4px 0 0;color:var(--sonuk)}.ilerleme{height:4px;background:#2a2e32;margin-top:12px}.ilerleme i{display:block;height:100%;background:var(--altin)}
+.uyari{color:var(--B);margin-top:8px}.hata{border-left:3px solid var(--D);padding:8px 11px;background:#000;margin:10px 0}.bilgi{border-left:3px solid var(--altin);padding:8px 11px;background:#000;margin:10px 0}
+/* seçimler */
+.sec{display:grid;grid-template-columns:20px 1fr;gap:2px 10px;padding:0 0 11px;margin:0 0 11px;cursor:pointer}.sec input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--altin)}.sec b{color:var(--gumus);font-weight:600;display:flex;gap:10px}.sec b i{font-style:normal;font-weight:400;font-size:13px;color:var(--sonuk);margin-left:auto;text-align:right}.sec b i.et{color:var(--altin)}.sec span{grid-column:2;color:var(--sonuk)}
+.ayar{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;margin:0 0 12px}.ayar p{grid-column:1/-1;margin:0;color:var(--sonuk)}.ayar b{color:var(--gumus);font-weight:600}
+.grup{display:flex}.grup button{border-radius:0;margin-left:-1px;padding:5px 11px}.grup button[aria-pressed=true]{background:#000;border-color:var(--altin);color:var(--gumus);position:relative;font-weight:600;opacity:1}
+/* tablo */
+table{border-collapse:collapse;width:100%}th{font-weight:400;color:var(--sonuk);text-align:left;font-size:13px}th,td{padding:7px 8px;border-bottom:1px solid var(--cizgi);vertical-align:top}tr:last-child td{border-bottom:0}.r{text-align:right}
+.gb{font:600 23px/1.2 Besley,serif;margin-bottom:6px}.gt{margin-top:6px}table.gt td{padding:5px 8px}.gt b{display:inline-block;width:21px;font:700 17px/1 Besley,serif}.gt .gn .sonuk{color:var(--gumus)}.ozet td:first-child{color:var(--sonuk);width:92px;padding-left:0}
+table.lb td{vertical-align:middle}tr.hst td{background:#000;color:var(--gumus)}.kucukd{padding:2px 9px;font-size:13px}
+.lst button{display:grid;grid-template-columns:1fr auto 86px;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--cizgi);padding:8px 10px;cursor:pointer;align-items:baseline}.lst button:hover{background:var(--ust)}.lst button[aria-pressed=true]{background:#000;box-shadow:inset 3px 0 0 var(--altin);color:var(--gumus)}.lst span{color:var(--sonuk);max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lst i{font-style:normal;text-align:right}
+.lst h3{margin:14px 0 4px;color:var(--sonuk);font-weight:400;font-size:13px;padding-left:10px}.lst h3:first-child{margin-top:0}
+.anlam h3{margin:15px 0 3px}.anlam h3:first-of-type{margin-top:12px}.anlam .buyuk{font:600 23px/1.2 Besley,serif;color:var(--gumus)}.anlam p{margin:0}
+table.olcek{margin-top:8px;table-layout:fixed}table.olcek td,table.olcek th{text-align:center;padding:5px 2px;border:1px solid var(--cizgi);color:#8b9197}table.olcek td.vur{color:var(--gumus);background:#000;box-shadow:inset 0 0 0 2px var(--altin);font-weight:600}
+input[type=text]{background:#000;border:1px solid #454b50;border-radius:2px;padding:6px 9px;width:86px;user-select:text}input.ad{width:190px}input.kodk{width:100%}label.sat{display:flex;align-items:center;gap:9px;margin:0 0 8px}
+textarea{width:100%;height:86px;background:#000;border:1px solid #454b50;border-radius:2px;font-size:13px;padding:7px 9px;resize:none;user-select:text}
+footer{display:flex;gap:18px;padding:7px 16px;border-top:1px solid var(--cizgi);color:var(--sonuk);font-size:13px}footer #mesaj{margin-left:auto;color:var(--gumus)}footer .bag{color:var(--sonuk)}
+/* giriş */
+#giris{position:fixed;inset:0;background:#000;display:grid;grid-template-columns:minmax(300px,.8fr) 1.25fr;z-index:5}
+#giris .sol{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 26px;border-right:1px solid var(--cizgi)}#giris .sol>svg{width:min(320px,46vh);height:auto}
+#giris .sol p{margin:0;max-width:none}#giris .ure{margin-top:26px!important;color:var(--sonuk)}#giris .ure b{display:block;font:600 26px/1.35 Besley,serif;color:var(--gumus)}
+#giris .sag{padding:30px 40px 24px;display:flex;flex-direction:column;justify-content:center;min-height:0}#giris h1{font:600 27px/1.2 Besley,serif;color:var(--gumus);margin:0 0 12px}#giris .metin{overflow:auto;flex:0 1 auto;min-height:0;padding-right:10px}#giris .metin h3{margin:12px 0 2px}#giris .metin p{margin:0}
+#giris .onay{border-top:1px solid var(--cizgi);margin-top:16px;padding-top:15px;display:flex;align-items:center;gap:18px}#giris .onay label{display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--gumus)}#giris .onay input{width:18px;height:18px;accent-color:var(--altin);margin:0}#giris .onay .d{margin-left:auto;padding:8px 20px}
+</style></head><body>
+<div id="giris" hidden></div>
+<div id="uyg"><header><!--LOGO--><b>/*AD*/</b><span class="oyun" id="h4"></span></header>
+<nav role="tablist" id="nav"></nav><div class="amac" id="amac"></div><main id="ana"></main>
+<footer><button class="bag" data-k="hakkinda">Hakkında</button><span>Sonuçların bu bilgisayarda kalır. Sen göndermedikçe kimse görmez.</span><span id="mesaj" role="status"></span></footer></div>
+<script>
+/*PUAN*/
+/*EMIR*/
+const HOST = /*HOST*/false;   // iki program aynı kaynaktan: AXG (oyuncu) ve AXG Host
+const MUHUR = `<!--MUHUR-->`, METIN_NO = 1;
+const SEK = [...(HOST ? [['lobi', 'Lobiyi kur'], ['guven', 'Güvenilirlik testi']] : []), ['durum', 'Ne durumdayım'], ['olc', 'Ölç'], ['duzelt', 'Düzelt'], ['rp', 'RP\'ye hazırlan'], ['deger', 'Değerler ne demek']];
+const AMAC = {
+  guven: ['Genel güvenilirlik testi', 'Bu bilgisayar ve internet kaç kişilik lobiye host olur? Testi başlat, 5 kişiden 40 kişiye kadar not vereyim.'],
+  lobi: ['Kim host olsun, hangi hızda oynansın, kim RP\'yi yavaşlatıyor?', 'Oyuncuların kodlarını topla, buraya yapıştır. Sağda sana sırayla ne yapacağın yazar.'],
+  durum: HOST ? ['Bu bilgisayar host olmaya uygun mu?', 'Ölçüm yaptıkça cevap burada belli olur. Sağdaki emirleri yukarıdan aşağı uygula.'] : ['RP\'yi sen mi yavaşlatıyorsun?', 'Ölçüm yaptıkça cevap burada belli olur. Sağdaki emirleri yukarıdan aşağı uygula, sonra yeniden ölç.'],
+  olc: ['Ölçmeden bilemeyiz.', 'Bir test internetine, öbürü bilgisayarının oyuna yetişip yetişmediğine bakar. Bir şeyi düzelttikten sonra testi tekrarla.'],
+  duzelt: ['Sorunları sırayla gider.', 'En çok fark edecek olandan başlar. "Benim yerime yap" yazanı program yapar, öbürlerini nasıl yapacağını anlatır. Değişen her ayar geri alınabilir.'],
+  rp: ['RP\'ye girmeden önce buraya uğra.', 'Lobiye girmeden 15 dakika önce hazırlan. İzlemeyi açık bırakırsan RP\'de takıldığında sorunun sende mi başkasında mı olduğunu sonradan görürsün.'],
+  deger: ['Ekrandaki sayılar ne anlatıyor?', 'Soldan birini seç. Ne olduğunu, sende ne durumda olduğunu, oyunda neye yol açtığını ve kaç olması gerektiğini sağda oku.']
+};
+let D = { ref: 0, kisi: 20, net: null, netZaman: '', netAn: 0, islemci: null, oyunlar: [], mod: { guc: false, oncelik: false, onedrive: false, izle: false }, kiyas: null, izler: [], ad: '', lobi: [], host: '', yapilan: {}, anlasildi: 0 };
+let sis = null, mod = null, iz = null, rpk = null, not = null, sek = SEK[0][0], is = '', canli = null, hata = {}, mesajZ, acik = {}, secili = 'hiz', kapSec = null, hazirlaBekle = false, hakkinda = false, guvenAdim = 0, yuklendi = false;
+const e2 = (E, B) => E.some(y => B.includes(y.id));
+const k = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), $ = i => document.getElementById(i);
+const yolla = m => window.chrome.webview.postMessage(m), kaydet = () => yolla('kaydet|' + JSON.stringify(D));
+const mesaj = m => { $('mesaj').textContent = m; clearTimeout(mesajZ); mesajZ = setTimeout(() => $('mesaj').textContent = '', 7000); };
+const modYolla = () => yolla('mod|' + Object.keys(D.mod).filter(x => D.mod[x]).join(','));
+const bugun = () => { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+const test = (i, yazi, ana) => is === i ? '<button class="d" data-k="dur">Testi durdur</button>' : `<button class="d ${ana ? 'ana' : ''}" data-k="${i}" ${is || !sis ? 'disabled' : ''}>${yazi}</button>`;
+const hataYaz = n => hata[n] ? `<div class="hata">${k(hata[n])}</div>` : '';
+const benimHiz = () => { const o = hizOzet(D.oyunlar, 0); return hizOzet(D.oyunlar, HOST && o ? o.hiz : D.ref); };
+const kodum = () => { const o = benimHiz(); return (o || D.net) && D.ad ? kodYap(D.ad, o, D.net, sis, bugun()) : ''; };
+const hosteUygun = () => { const o = benimHiz(), h = hostluk(D.net, D.kisi); return enKotu([o && o.harf, netHarf(D.net), h && h.harf]); };
+
+// Yaptım denen emir, yeni ölçüme kadar aşağıda bekler. Ölçüm sorunu hâlâ gösteriyorsa geri gelir.
+function emirListe() {
+  const son = D.oyunlar[D.oyunlar.length - 1], an = { net: D.netAn || 0, oyun: son && son.an || 0 }, h = emirler({ ...D, grafikEski: sis && sis.eski || {} }, sis, benimHiz()), yap = [], bekle = [];
+  for (const e of h) { const t = D.yapilan[e.id]; if (t && t > (an[e.olc] || 0)) bekle.push(e); else yap.push(t ? { ...e, neden: 'Yaptığını söylemiştin ama son ölçüm aynı sorunu gösteriyor. ' + e.neden } : e); }
+  return { yap, bekle };
+}
+// Programın yaptığı her değişiklik, emrin durduğu listenin başında geri alma düğmesiyle kalır.
+function yapilanlar() {
+  if (!sis) return ''; const q = sis.kur || {}, e = sis.eski || {}, h4 = sis.hoi4, L = [], kx = v => +v > 1 ? v + 'x' : 'kapalı', var_ = a => e[a] !== undefined && e[a] !== q[a];
+  if (var_('msaa')) L.push([`Kenar yumuşatma: ${kx(e.msaa)} idi, ${kx(q.msaa)} yaptım.`, 'grafik|msaa=' + (+e.msaa > 1 ? e.msaa : '0'), h4]);
+  if (var_('vsync')) L.push([`Dikey eşitleme: ${e.vsync === 'yes' ? 'açıktı, kapattım' : 'kapalıydı, açtım'}.`, 'grafik|vsync=' + e.vsync, h4]);
+  if (var_('hafif')) L.push(['Harita süsleri: açıktı, kapattım.', 'grafik|hafif=' + e.hafif, h4]);
+  if (sis.dvrYapildi) L.push(['Arka planda ekran kaydı: açıktı, kapattım.', 'tekgeri|dvr']);
+  if (sis.gpuYapildi) L.push(['HOI4\'ü güçlü ekran kartına verdim.', 'tekgeri|gpu']);
+  if (D.mod.guc || D.mod.oncelik) L.push(['Oyun modu açık.', 'modkapa']);
+  return L.length ? `<div class="yapilan"><h3>Yaptığım değişiklikler</h3>${L.map(([t, c, p]) => `<div><span>${k(t)}</span><button class="d" data-k="${c}" ${p ? 'disabled' : ''}>${p ? 'Önce HOI4\'ü kapat' : 'Geri al'}</button></div>`).join('')}</div>` : '';
+}
+function emirYaz(e, i, tam) {
+  const b = e.dugmeler.map((x, n) => `<button class="d ${n === 0 && !x.pasif ? 'ana' : ''}" data-k="${k(x.k)}" ${x.pasif || (['oyun', 'net'].includes(x.k) && is) ? 'disabled' : ''}>${k(x.t)}</button>`).join(''), a = acik[e.id];
+  return `<div class="emir"><div class="no">${i + 1}</div><div><h3>${k(e.baslik)}</h3><p>${k(e.neden)}</p>${tam && e.kazanc ? `<p class="sonuk">${k(e.kazanc)}</p>` : ''}${tam && e.not ? `<p class="sonuk">${k(e.not)}</p>` : ''}
+    ${a ? `<ol>${e.adimlar.map(x => `<li>${k(x)}</li>`).join('')}</ol>` : ''}<div class="dug">${b}${e.adimlar.length ? `<button class="d ${!b && !a ? 'ana' : ''}" data-k="nasil|${e.id}">${a ? 'Adımları gizle' : 'Nasıl yapılır'}</button>` : ''}${tam && e.id !== 'sinir' && !e.dugmeler.some(x => /^(grafik|tek|modac|oyun)/.test(x.k)) ? `<button class="d" data-k="yaptim|${e.id}">Yaptım</button>` : ''}</div></div></div>`;
+}
+const tarihYaz = b => { const t = new Date(b.replace(' ', 'T')); return isNaN(t) ? b : t.toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); };
+const kodAlan = () => { const kod = kodum(); return `<label class="sat">Adın <input type="text" class="ad" id="ad" maxlength="24" value="${k(D.ad)}" placeholder="Discord'daki adın"></label>${kod ? '' : `<p class="sonuk">${benimHiz() || D.net ? 'Adını yazınca gönderebilirsin.' : 'Önce testleri yap, sonra gönder.'}</p>`}`; };
+
+const guvenMetin = g => {
+  const baslik = g.rahat >= 40 ? '40 kişiye rahat host olursun.' : g.rahat ? `${g.rahat} kişiye kadar rahat host olursun.` : g.idare ? `${g.idare} kişiye kadar idare edersin.` : 'Bu hâliyle host olma.';
+  const ust = g.rahat >= 40 ? '' : g.rahat && g.idare > g.rahat ? `${g.idare} kişiye kadar da olur ama beklemeler uzar. ` : g.idare < 40 && g.idare ? `${g.idare} kişinin üstüne çıkma. ` : '';
+  const N = { pil: ['Seni en çok pilde çalışmak düşürüyor.', 'Şarj aletini tak, testi tekrarla.'], ram: [`Seni en çok belleğin sınırlıyor: ${g.gb} GB.`, 'Kalabalık lobide 16 GB, rahat etmek için 32 GB olsun.'], islemci: ['Seni en çok işlemcin sınırlıyor.', 'Düzelt bölümündeki emirleri bitir, açık programları kapat, testi tekrarla. Yine düşükse daha az kişiyle oyna ya da host\'luğu daha güçlü bilgisayara ver.'], hat: ['Seni en çok bağlantının düzensizliği sınırlıyor.', 'Düzelt bölümündeki internet emirlerini yap, testi tekrarla.'], wifi: ['Seni en çok Wi-Fi sınırlıyor.', 'Modemden bilgisayara kablo çek, testi tekrarla.'], yukleme: [`Seni en çok yükleme hızın sınırlıyor: ${sayi(g.yuk, g.yuk < 10 ? 1 : 0)} Mbps.`, 'Oyun yeniden kurulunca kaydı herkese sen gönderirsin. RP saatinde evde yükleme yaptırma. Kalıcı çözüm, yükleme hızı daha yüksek bir internet paketi.'] }[g.sinir];
+  return { baslik, metin: ust + N[0], yap: N[1] };
+};
+const guvenim = () => guvenilirlik(D.islemci, D.net, sis);
+const EKRAN = {
+  guven() {
+    const g = guvenim(), M = g.tam ? guvenMetin(g) : null, calis = guvenAdim > 0, c = canli, H = p => p === null ? '<span class="sonuk">–</span>' : `<b class="${puanHarf(p)}">${puanHarf(p)}</b> <span class="sonuk">${sayi(p)}</span>`;
+    const oran = guvenAdim === 1 ? (c && c.t === 'islemci' ? c.oran * .07 : 0) : .07 + (c && c.t === 'net' ? c.oran * .93 : 0), dug = calis ? '<button class="d" data-k="dur">Testi durdur</button>' : `<button class="d ${g.tam ? '' : 'ana'}" data-k="guven" ${is || !sis ? 'disabled' : ''}>${g.tam ? 'Testi tekrarla' : 'Testi başlat'}</button>`;
+    const K = { S: 'Host ol.', A: 'Host ol.', B: 'Olur, ara sıra beklersiniz.', C: 'Zorlanırsın, başkası olsun.', D: 'Host olma.' };
+    return `<section><h2>Test</h2><div class="ic">${calis ? `<div class="canli"><div class="buyuk">${guvenAdim === 1 ? 'İşlemcine bakıyorum' : 'İnternetine bakıyorum'}</div><p>${guvenAdim === 1 ? 'Bilgisayara dokunma, 10 saniye sürer.' : `${c && c.t === 'net' ? `Yaklaşık ${sureYaz(c.kalan)} kaldı. ` : ''}Evde internet kısa süre yavaşlar.`}</p><div class="ilerleme"><i style="width:${oran * 100}%"></i></div></div>`
+      : '<ol class="adim"><li>HOI4\'ü ve açık programları kapat.</li><li>Düğmeye bas, 3 dakika dokunma.</li></ol>'}${hataYaz('guven')}${hataYaz('net')}<div class="dug">${dug}</div>
+      ${!calis && sis ? `<h3 class="alt">Bilgisayarın</h3><table class="ozet"><tr><td>İşlemci</td><td>${k(sis.islemci)}<br><span class="sonuk">${g.guc === null ? 'Henüz ölçmedin.' : `Ryzen 5 5600'ün yaklaşık %${sayi(g.guc)} gücünde.`}</span></td></tr><tr><td>Bellek</td><td>${g.gb} GB</td></tr></table>
+      <h3 class="alt">İnternetin</h3>${D.net ? `<table class="ozet"><tr><td>Yükleme</td><td>${sayi(g.yuk, g.yuk < 10 ? 1 : 0)} Mbps</td></tr><tr><td>Bağlantı düzeni</td><td><b class="${g.duz}">${g.duz || '?'}</b></td></tr><tr><td>Bağlanma</td><td>${D.net.wifi ? 'Wi-Fi' : 'Kablo'}</td></tr></table>` : '<p class="sonuk">Henüz ölçmedin.</p>'}` : ''}</div></section>
+      <section><h2>Kaç kişiye host olursun?<small>S ve A iyi, B idare eder, C ve D kötü</small></h2><div class="ic">${M ? `<h3 class="gb">${k(M.baslik)}</h3><p>${k(M.metin)} ${k(M.yap)}</p>` : '<p>Test bitince burada her kişi sayısı için notun yazacak.</p>'}
+      <table class="lb gt"><tr><th>Kişi</th><th>Bilgisayar</th><th>İnternet</th><th>Genel</th><th>Yeniden kurunca</th><th>Karar</th></tr>${g.satir.map(x => `<tr><td>${x.kisi}</td><td>${H(x.pc)}</td><td>${H(x.net)}</td><td class="gn">${H(x.genel)}</td><td>${x.sn === null ? '<span class="sonuk">–</span>' : 'en az ' + sn(x.sn)}</td><td>${x.genel === null ? '<span class="sonuk">–</span>' : K[puanHarf(x.genel)]}</td></tr>`).join('')}</table>
+      <p class="sonuk kck" style="margin-top:9px">Genel, ikisinin ortalamasıdır; biri çok kötüyse öbürü kurtaramaz. "Yeniden kurunca": oyun çökünce kaydın herkese gitme süresi. İşlemci notunun kişi sayısıyla düşüşü şimdilik tahmindir.</p></div></section>`;
+  },
+  durum() {
+    const o = benimHiz(), H = hukum(o, D.net, HOST), nh = netHarf(D.net), hl = hostluk(D.net, D.kisi), harf = HOST ? hosteUygun() : H.harf, E = emirListe(), ilk = E.yap.slice(0, 3);
+    const ns = D.net ? netSatirlar(D.net).filter(x => x.harf === nh) : [], nc = !D.net ? 'Henüz ölçmedin.' : nh === 'S' || nh === 'A' ? 'Bağlantın temiz.' : nh ? { kayip: 'Bilgiler yolda kayboluyor.', dalga: 'Bağlantın düzensiz.', modem: 'Evinin içindeki yol takılıyor.', dolu: 'Evde indirme olunca gecikiyor.', indirme: 'İndirme hızın düşük.', yukleme: 'Yükleme hızın düşük.' }[ns[0].ne] : 'Bazı değerler ölçülemedi.';
+    const bc = !o ? 'Henüz ölçmedin.' : o.kararsiz ? 'Ölçümler birbirini tutmuyor, bir tur daha ölç.' : `5x'te dakikada ${sayi(o.hiz)} oyun günü. ${o.kaldirir > 1 ? `${o.kaldirir}x'i kaldırır.` : '2x\'te zorlanır.'}`;
+    const kisa = (h, ad, c, d) => `<div class="kisa"><div class="harf ${h || ''}">${h || '?'}</div><div><h3>${ad}</h3><p>${k(c)}</p></div>${d}</div>`;
+    return `<section><h2>Cevap<small>S ve A iyi, B idare eder, C ve D kötü</small></h2><div class="ic"><div class="hukum"><div class="harf ${harf || 'yok'}">${harf || '?'}</div><div><h3>${k(H.baslik)}</h3><p>${k(H.metin)}</p></div></div>
+      ${kisa(o && o.harf, 'Bilgisayarın', bc, test('oyun', o ? 'Yeniden ölç' : 'Hızımı ölç', !o && D.net))}
+      ${kisa(nh, 'İnternetin', nc, test('net', D.net ? 'Yeniden ölç' : 'İnternetimi ölç', !D.net))}
+      ${HOST ? kisa(hl && hl.harf, 'Host\'luk', hl ? `Oyunu yeniden kurman gerekirse ${D.kisi} kişi en az ${sureYaz(hl.sn)} bekler.` : 'İnternet testinden hesaplanır.', '') : ''}
+      ${HOST ? '' : `<h3 class="alt">Sonucunu host'a gönder</h3><p>Host, kimin 5x'e yetişip yetişmeyeceğini bu kodlara bakarak görür ve oyun hızını ona göre seçer.</p>${kodAlan()}<div class="dug"><button class="d" data-k="kodum" ${kodum() ? '' : 'disabled'}>Kodumu kopyala</button><span class="sonuk kck">Discord'dan host'a yapıştır. İçinde IP adresin yok.</span></div>`}</div></section>
+      <section><h2>${E.yap.length || !D.net && !o ? 'Şimdi bunları yap' : 'Yapılacaklar'}<small>${E.yap.length > 3 && (D.net || o) ? `${E.yap.length} emirden ilk 3'ü` : ''}</small></h2><div class="ic">${yapilanlar()}${!sis ? '<p class="sonuk">Bilgisayarına bakıyorum, birkaç saniye sürer.</p>' : !D.net && !o ? `<div class="emir"><div class="no">1</div><div><h3>İnternetini ölç.</h3><p>HOI4 kapalıyken yap. Düğmeye bas ve 2,5 dakika bekle, başka bir şey yapmana gerek yok.</p><div class="dug">${test('net', 'İnternetimi ölç', 1)}</div></div></div><div class="emir"><div class="no">2</div><div><h3>Oyun hızını ölç.</h3><p>HOI4'ü açıp 5x'te 2,5 dakika bırakacaksın.</p><div class="dug"><button class="d" data-s="olc">Nasıl yapıldığını göster</button></div></div></div><p class="sonuk">Testler bitince sıradaki emirler burada çıkacak.</p>`
+      : ilk.length ? ilk.map((e, i) => emirYaz(e, i)).join('') + `<button class="bag" data-s="duzelt">${E.yap.length > 3 ? `Kalan ${E.yap.length - 3} emri de gör` : 'Düzelt bölümünü aç'}</button>` : `<p>${!D.net || !o ? 'Şimdilik yapacak bir şey yok. Eksik testi yap ki kesin konuşalım.' : 'Yapacak bir şey kalmadı. RP günü RP\'ye hazırlan bölümüne uğra.'}</p>`}</div></section>`;
+  },
+  olc() {
+    const n = D.net, cn = is === 'net' && canli && canli.t === 'net' ? canli : null, co = is === 'oyun' && canli && canli.t === 'oyun' ? canli : null, o = benimHiz(), si = o && hizSiniri(o.hiz), nh = netHarf(n), kr = kurulumlar(D.oyunlar), son = kr.length > 1 ? kr.find(x => o && x.ad === kurAdi(o.son)) : null;
+    const F = cn && { arka: ['Hattın boş mu, ona bakıyorum', 'Bilgisayarında internet kullanan bir şey var mı?'], bos: ['Bağlantının düzenine bakıyorum', 'Modemine ve dışarıya saniyede on küçük bilgi yolluyorum, kaçı ne kadar sürede dönüyor sayıyorum.'], indirme: ['İndirme hızına bakıyorum', 'Hattı bilerek dolduruyorum. Evde internet kısa süre yavaşlar.'], yukleme: ['Yükleme hızına bakıyorum', 'Az kaldı.'] }[cn.faz];
+    const S = co && { kapali: ['HOI4\'ü aç', 'Seni bekliyorum. Oyun açılınca tek oyunculuya gir ve kaydı yükle.'], bekliyor: ['Kaydı yükle ve 5x\'e bas', 'Oyunun akmaya başladığını kendim göreceğim, bu pencereye dönmene gerek yok.'], isiniyor: ['Oyun ısınıyor, dokunma', `Asıl ölçüm ${sayi(Math.max(0, co.isinma - co.gecen))} saniye sonra başlıyor.`], olcuyor: ['Ölçüyorum, dokunma', `${sayi(Math.max(0, co.pencere - co.gecen))} saniye kaldı. Bitince ses gelecek.`] }[co.durum];
+    return `<section><h2>1. İnternetini ölç</h2><div class="ic">${cn ? `<div class="canli"><div class="buyuk">${F[0]}</div><p>${F[1]}</p><p>${varMi(cn.mbps) ? `Şu an ${sayi(cn.mbps, 1)} Mbps. ` : ''}Yaklaşık ${sureYaz(cn.kalan)} kaldı.</p><div class="ilerleme"><i style="width:${cn.oran * 100}%"></i></div></div>`
+      : `<p>Bağlantın kopuyor mu, dalgalanıyor mu, evde biri indirme yapınca ne oluyor: bunlara bakar. Hız testi sitelerinden farkı bu; onlar yalnız hızına bakar, oyunu bozan ise hız değil düzensizliktir.</p><ol class="adim"><li>HOI4'ü kapat.</li><li>Evde o an RP'de olan varsa bitirmesini bekle. Test hattı kısa süre doldurur.</li><li>Düğmeye bas, 2,5 dakika bekle.</li></ol>`}
+      ${hataYaz('net')}<div class="dug">${test('net', n ? 'İnternetimi yeniden ölç' : 'İnternetimi ölç', !n)}</div>${cn ? '' : '<p class="sonuk kck" style="margin-top:8px">Harcadığı internet: 20 Mbps hatta yaklaşık 70 MB, gigabit hatta 1,5 GB\'a kadar. Telefon internetiyle yapma.</p>'}
+      ${n && !cn ? `<h3 class="alt">Son sonucun: <span class="${nh || ''}">${nh || '?'}</span></h3><p>${k(D.netZaman)}, ${n.wifi ? 'Wi-Fi ile' : 'kablo ile'}. ${nh === 'S' || nh === 'A' ? 'Bağlantın RP için temiz. Oyunda ping yine yüksek görünüyorsa sebep internetin değil, bilgisayarının ya da host\'un yavaşlığıdır.' : 'Bağlantında düzeltilecek şeyler var, Düzelt bölümünde sırayla yazıyor.'}</p><button class="bag" data-s="deger" data-v="kayip">Değerleri tek tek gör</button>` : ''}</div></section>
+      <section><h2>2. Oyun hızını ölç</h2><div class="ic">${co ? `<div class="canli"><div class="buyuk">${S[0]}</div><p>${S[1]}</p>${co.tarih ? `<p>Oyunda tarih ${co.tarih}${co.anlik > 0 ? `, dakikada ${sayi(co.anlik)} gün geçiyor` : ''}.</p>` : ''}<div class="ilerleme"><i style="width:${co.durum === 'olcuyor' ? 20 + 80 * co.gecen / co.pencere : co.durum === 'isiniyor' ? 20 * co.gecen / co.isinma : 0}%"></i></div>
+        ${co.yeniden ? `<div class="uyari">${k(co.sebep)}, ölçüme baştan başladım.</div>` : ''}${!co.tekli ? '<div class="uyari">Şu an çok oyunculudasın. Bu test tek oyunculuda yapılır, yoksa senin değil lobinin hızını ölçerim.</div>' : ''}${co.kucuk ? '<div class="uyari">HOI4 küçültülmüş. Pencereyi öne al.</div>' : ''}${co.sessiz > 15 && /ol|is/.test(co.durum) ? '<div class="uyari">Oyun duruyor gibi. 5x\'e basılı mı, duraklatılmış mı bak.</div>' : ''}</div>`
+      : `<p>Bilgisayarının 5x'te dakikada kaç oyun günü ilerletebildiğini sayar. Host'tan az ilerletiyorsan RP'de geride kalırsın.</p><ol class="adim"><li>Düğmeye bas.</li><li>HOI4'ü aç, tek oyunculuda host'un verdiği kaydı yükle.</li><li>5x'e bas. Haritaya, menülere dokunma; 2,5 dakika böyle kalsın.</li><li>Ses gelince bitti demektir, buraya dön.</li></ol>`}
+      ${hataYaz('oyun')}<div class="dug">${test('oyun', o ? 'Hızımı yeniden ölç' : 'Hızımı ölç', !o)}${co ? '' : '<button class="d" data-k="ac|hoi4">HOI4\'ü aç</button>'}</div>
+      ${HOST ? '' : `<h3 class="alt">Host'un kodu</h3><p>5x'te yetişip yetişmediğini söyleyebilmem için host'un hızını bilmem lazım. Host'un attığı kodu buraya yapıştır.</p><input type="text" class="kodk" id="ref" value="${D.ref ? `Host dakikada ${sayi(D.ref)} gün ilerletiyor` : ''}" placeholder="AXG1... ile başlayan kod">`}
+      ${o && !co ? `<h3 class="alt">Son sonucun: dakikada ${sayi(o.hiz)} oyun günü</h3><p>${k(hukum(o, null, HOST).metin.replace(' İnternetini henüz ölçmedin.', ''))}</p>${si ? `<p class="uyari">Bu sayı ${si}x'in hız sınırına çok yakın. Test sırasında gerçekten 5x'te miydin? Değilsen yeniden ölç.</p>` : ''}${son && son !== kr[0] ? `<p>İlk ayarına göre ${Math.abs(son.fark) < 3 ? 'belirgin bir fark yok.' : `<b class="${son.fark > 0 ? 'A' : 'D'}">%${sayi(Math.abs(son.fark))} ${son.fark > 0 ? 'hızlandın' : 'yavaşladın'}</b>.`}</p>` : ''}<button class="bag" data-s="deger" data-v="hiz">Bütün ölçümlerini gör</button>` : ''}</div></section>`;
+  },
+  duzelt() {
+    const E = emirListe(), c = is === 'kiyas' && canli && canli.t === 'kiyas' ? canli : null, r = D.kiyas, q = kurOf(sis || {}), h4 = sis && sis.hoi4;
+    const M = [['guc', 'Bilgisayarı tam güce al', 'HOI4 açıkken Windows\'u yüksek performansa geçirir.'], ['oncelik', 'HOI4\'ü öne geçir', 'İşlemci önce HOI4\'e bakar, öbür programlar sırada bekler.'], ['onedrive', 'OneDrive\'ı sustur', 'HOI4 açılınca OneDrive\'ı kapatır, oyun bitince yeniden açar.']];
+    const du = i => { const v = mod && mod[i]; return !D.mod[i] ? '' : v === 'acik' ? '<i class="et">Şu an çalışıyor</i>' : !(mod && mod.hoi4) ? '<i>HOI4\'ü bekliyor</i>' : `<i>${{ zaten: 'Zaten tam güçte', yok: i === 'guc' ? 'Bu bilgisayarda yok' : 'OneDrive açık değil', yetki: 'HOI4 yönetici olarak açılmış, yapamadım', hata: 'Yapamadım' }[v] || ''}</i>`; };
+    const grup = (ne, sec, su) => `<div class="grup">${sec.map(([v, ad]) => `<button class="d" data-k="grafik|${ne}=${v}" aria-pressed="${su === v}" ${su === v || !sis || q.msaa === '' || h4 ? 'disabled' : ''}>${ad}</button>`).join('')}</div>`;
+    const geri = sis ? [sis.kurDegisti && ['grafikgeri', 'Grafik ayarlarımı ilk hâline döndür'], sis.dvrYapildi && ['tekgeri|dvr', 'Ekran kaydını yeniden aç'], sis.gpuYapildi && ['tekgeri|gpu', 'Ekran kartı seçimini eski hâline döndür']].filter(Boolean) : [];
+    return `<section><h2>Emirler<small>${E.yap.length ? `${E.yap.length} iş var` : ''}</small></h2><div class="ic">${not ? `<div class="${not.hata ? 'hata' : 'bilgi'}" style="margin-top:0">${k(not.metin)}</div>` : ''}${yapilanlar()}${!sis ? '<p class="sonuk">Bilgisayarına bakıyorum.</p>' : E.yap.length ? E.yap.map((e, i) => emirYaz(e, i, 1)).join('') : `<p>${D.net && D.oyunlar.length ? 'Yapacak bir şey kalmadı.' : 'Bilgisayarına bakarak görebildiğim bir sorun yok. Testleri yapınca burası dolabilir.'}</p>`}
+      ${E.bekle.length ? `<h3 class="alt">Yaptım dediklerin</h3><div class="bitti">${E.bekle.map(e => `<p>${k(e.baslik)} <button class="bag" data-k="yapmadim|${e.id}">Geri al</button></p>`).join('')}</div><p class="sonuk">İşe yarayıp yaramadığını yeniden ölçünce göreceğiz.</p>` : ''}</div></section>
+      <section><h2>Programın senin yerine yapabildikleri</h2><div class="ic"><h3 class="alt">Oyun modu</h3><p>İşaretlediklerini HOI4 açılınca yapar, oyun kapanınca eski hâline döndürür. Bunun için bu programı açık bırak.</p>
+      ${M.map(([i, ad, ac]) => `<label class="sec"><input type="checkbox" id="m-${i}" data-m="${i}" ${D.mod[i] ? 'checked' : ''} ${is === 'kiyas' ? 'disabled' : ''}><b>${ad}${du(i)}</b><span>${ac}</span></label>`).join('')}
+      ${c ? `<div class="canli"><div class="buyuk">${!c.hoi4 ? 'HOI4\'ü aç' : !c.basladi ? 'Kaydı yükle ve 5x\'e bas' : `${Math.min(c.bolum + 1, c.toplam)}. tur, ${c.toplam} turdan`}</div><p>${c.basladi ? `Oyun modu şu an ${c.acik ? 'açık' : 'kapalı'}. ${c.anlik > 0 ? `Dakikada ${sayi(c.anlik)} gün geçiyor.` : ''} Dokunma.` : 'Tek oyunculuda aç, gerisini ben yaparım.'}</p><div class="ilerleme"><i style="width:${c.basladi ? 100 * (c.bolum + Math.min(1, c.gecen / c.uzunluk)) / c.toplam : 0}%"></i></div>${c.basladi && c.sessiz > 15 ? '<div class="uyari">Oyun duruyor gibi. 5x\'e basılı mı bak.</div>' : c.tekrar ? '<div class="uyari">Oyun durduğu için o turu baştan ölçüyorum.</div>' : ''}</div>`
+      : r ? `<p>${kiyasIyi(r) ? `Denedik, işe yaradı: oyunun <b class="A">%${sayi(r.kazanc, 1)}</b> hızlandı. Açık bıraktım.` : `Denedik, bu bilgisayarda belirgin bir fark yaratmadı (%${sayi(r.kazanc, 1)}). Boşuna çalışmasın diye kapattım.`}</p>` : '<p class="sonuk">Sende işe yarayıp yaramadığını merak ediyorsan denet: 7 dakika boyunca sırayla açıp kapatır, hızı karşılaştırır. Fark etmiyorsa kendisi kapatır.</p>'}
+      ${hataYaz('kiyas')}<div class="dug">${test('kiyas', r ? 'Yeniden dene' : 'İşe yarıyor mu, dene')}</div>
+      <h3 class="alt">HOI4'ün grafiği</h3>${h4 ? '<p class="uyari" style="margin-top:0">Değiştirmek için önce HOI4\'ü kapat.</p>' : '<p>Buradan değiştir, HOI4\'ü aç, aynı kayıtla hızını ölç. Hızlandıysan kalsın.</p>'}
+      <div class="ayar"><b>Kenar yumuşatma</b>${grup('msaa', [['0', 'Kapalı'], ['2', '2x'], ['4', '4x'], ['8', '8x']], q.msaa === '1' ? '0' : q.msaa)}<p>Çizgilerin tırtıklı görünmesini engeller. Yükseldikçe ekran kartını yorar.</p></div>
+      <div class="ayar"><b>Dikey eşitleme</b>${grup('vsync', [['no', 'Kapalı'], ['yes', 'Açık']], q.vsync)}<p>Görüntünün yırtılmasını engeller ama oyunu ekranı beklemeye zorlar.</p></div>
+      <div class="ayar"><b>Harita süsleri</b>${grup('hafif', [['yes', 'Kapalı'], ['no', 'Açık']], q.hafif)}<p>Gölge, su yansıması, hava, parlama ve şehir dokusu.</p></div>
+      ${geri.length ? `<h3 class="alt">Yaptıklarımı geri al</h3><div class="dug">${geri.map(([x, t]) => `<button class="d" data-k="${x}">${t}</button>`).join('')}</div>` : ''}</div></section>`;
+  },
+  rp() {
+    const c = is === 'rpk' && canli && canli.t === 'rpk' ? canli : null, l = rpk ? hazirlik(rpk) : [], ko = l.filter(x => x.durum === 2).length, di = l.filter(x => x.durum === 1).length, z = iz || D.izler[D.izler.length - 1], pr = sis && sis.programlar || [];
+    if (!kapSec && sis) kapSec = Object.fromEntries(pr.map(x => [x.ad, x.mb > 700 || x.cpu > 3]));
+    const saat = (b, s) => { const t = new Date(b.replace(' ', 'T')); t.setSeconds(t.getSeconds() + s); return t.toLocaleTimeString('tr-TR'); }, AD = { wifi: 'Modeme giden bağlantın bozuldu', disari: 'İnternetin evin dışında bozuldu', ram: 'Belleğin bitmek üzereydi', arka: 'Başka bir program işlemciyi aldı', isi: 'İşlemcin ısınıp yavaşladı', oyun: 'Oyun durdu' };
+    const ay = o => ({ wifi: () => o.tepe >= 0 ? `gecikme ${sayi(o.tepe)} milisaniyeye çıktı` : 'hiç cevap gelmedi', disari: () => o.tepe >= 0 ? `gecikme ${sayi(o.tepe)} milisaniyeye çıktı` : 'hiç cevap gelmedi', ram: () => `${sayi(o.tepe)} MB kaldı`, arka: () => `${o.kim || 'bilinmeyen program'}, işlemcinin %${sayi(o.tepe)} kadarı`, isi: () => `baştaki hızının %${sayi(o.tepe)} kadarı`, oyun: () => 'biri duraklatmış da olabilir' }[o.tur] || (() => ''))();
+    return `<section><h2>Girmeden önce</h2><div class="ic">${c || hazirlaBekle ? `<div class="canli"><div class="buyuk">${c ? 'Kontrol ediyorum' : 'Programları kapatıyorum'}</div><p>${c ? '20 saniye sürer.' : 'Kaydedilmemiş işi olan program sana soracak.'}</p><div class="ilerleme"><i style="width:${c ? c.oran * 100 : 0}%"></i></div></div>`
+      : l.length ? `<h3 style="font:600 20px/1.2 Besley,serif;margin-bottom:8px" class="${ko ? 'v2' : di ? 'v1' : 'S'}">${ko ? `Daha hazır değilsin, ${ko} iş var.` : di ? 'Girebilirsin, şunlara dikkat et.' : 'Hazırsın, gir.'}</h3><table>${l.map(x => `<tr><td style="width:20px" class="v${x.durum}">${['✓', '!', '✕'][x.durum]}</td><td><b class="${x.durum ? 'v' + x.durum : 'A'}" style="font-weight:600">${k(x.emir)}</b><br><span class="sonuk">${k(x.neden)}</span></td></tr>`).join('')}</table>` : '<p>Düğmeye bas; işaretli programları kapatayım, elektriğine, internetine, belleğine ve oyununa 20 saniye bakayım. Eksik varsa ne yapacağını söylerim.</p>'}
+      ${pr.length && !c && !hazirlaBekle ? `<h3 class="alt">Kapatılacak programlar</h3>${pr.map(x => `<label class="sat"><input type="checkbox" style="accent-color:var(--altin);width:16px;height:16px;margin:0" data-p="${k(x.ad)}" ${kapSec && kapSec[x.ad] ? 'checked' : ''}><span>${k(isim(x))}</span><span class="sonuk">${sayi(x.mb / 1024, 1)} GB bellek</span></label>`).join('')}<p class="sonuk kck">Discord, Steam, VPN ve antivirüs bu listeye girmez, onlara dokunmam.</p>` : ''}
+      <div class="dug">${is === 'rpk' ? test('rpk', '') : `<button class="d ana" data-k="hazirla" ${is || !sis || hazirlaBekle ? 'disabled' : ''}>${l.length ? 'Yeniden hazırla' : 'Beni hazırla'}</button>`}</div></div></section>
+      <section><h2>RP sırasında<small>${iz ? 'Şu an izliyorum' : ''}</small></h2><div class="ic"><label class="sec"><input type="checkbox" id="m-izle" data-m="izle" ${D.mod.izle ? 'checked' : ''}><b>RP boyunca nöbet tut</b><span>HOI4 açıkken bağlantını, belleğini ve işlemcini saniyede bir yoklar, bozulduğu anı saatiyle yazar. "Kim lag yapıyor" tartışmasında elinde kayıt olur. Bu pencereyi arkada açık bırak.</span></label>
+      ${z ? `<h3 class="alt">${k(tarihYaz(z.bas))}, ${sureYaz(z.sure)}</h3><p>${k(izOzet(z))}</p>${z.olaylar.length ? `<table><tr><th>Saat</th><th>Ne oldu</th><th class="r">Ne kadar</th></tr>${z.olaylar.slice(-60).reverse().map(o => `<tr><td>${saat(z.bas, o.bas)}</td><td>${AD[o.tur] || ''}<br><span class="sonuk">${k(ay(o))}</span></td><td class="r">${o.suruyor ? 'sürüyor' : sureYaz(Math.max(1, o.sure))}</td></tr>`).join('')}</table>` : ''}<div class="dug"><button class="d" data-k="izleme">Kayıt dosyalarını aç</button></div>` : ''}</div></section>`;
+  },
+  deger() {
+    const o = benimHiz(), L = degerler(D, sis, o, HOST), x = L.find(y => y.id === secili) || L[0], C = d => d === null ? ['', 'ölçülmedi'] : [['v0', 'İyi'], ['v1', 'İdare eder'], ['v2', 'Kötü']][d], EL = emirListe(), E = EL.yap;
+    const BAG = { hiz: null, ram: ['programlar', 'ram'], saat: ['isi'], guc: ['pil', 'oyunmodu'], arka: ['programlar'], grafik: ['msaa'], ramhiz: ['xmp', 'ikiram'], disk: ['hdd', 'yer'], kayip: ['kablo', 'kablodegis', 'operator'], dalga: ['kablo', 'kablodegis', 'operator'], modem: ['kablo', 'kablodegis'], dolu: ['kuyruk', 'steam', 'hatbos'], indirme: ['steam', 'hatbos'], yukleme: ['steam', 'hatbos'], rehost: ['kablo'] }[x.id];
+    const e = BAG === null ? (o && o.harf && 'BCD'.includes(o.harf) ? E.find(y => y.olc === 'oyun') : null) : E.find(y => BAG.includes(y.id)), bk = BAG && !e2(E, BAG) ? EL.bekle.find(y => BAG.includes(y.id)) : null, nsat = netSatirlar(D.net || { dis: {}, modem: {} }).find(y => y.ne === x.id);
+    const sinir = nsat ? [nsat.sinir, D.net && nsat.harf] : x.id === 'hiz' && !HOST ? [['%110+', '%100+', '%90+', '%75+', 'altı'], o && o.harf] : x.id === 'rehost' ? [['<30 sn', '<60', '<120', '<240', '240+'], (hostluk(D.net, D.kisi) || {}).harf] : null;
+    const kr = kurulumlar(D.oyunlar), g = D.oyunlar.slice(-8).reverse(), grup = ad => `<h3>${ad}</h3>${L.filter(y => y.grup === ad).map(y => `<button data-v="${y.id}" aria-pressed="${y === x}">${y.ad}<span title="${k(y.deger)}">${k(y.deger)}</span><i class="${C(y.durum)[0] || 'sonuk'}">${C(y.durum)[1]}</i></button>`).join('')}`;
+    return `<section><h2>Değerlerin</h2><div class="ic lst">${grup('Bilgisayarın')}${grup('İnternetin')}</div></section>
+      <section><h2>${k(x.ad)}<small class="${C(x.durum)[0]}">${C(x.durum)[1]}</small></h2><div class="ic anlam"><div class="buyuk">${k(x.deger.replace(/ ms$/, ' milisaniye'))}</div>
+      <h3>Bu ne demek?</h3><p>${k(x.ne)}</p><h3>Sende durum</h3><p>${k(x.sende)}</p><h3>Oyunda ne olur?</h3><p>${k(x.oyunda)}</p><h3>Kaç olmalı?</h3><p>${k(x.olmali)}</p>
+      ${sinir ? `<table class="olcek"><tr>${HARFLER.map(q => `<th>${q}</th>`).join('')}</tr><tr>${sinir[0].map((q, i) => `<td class="${sinir[1] === HARFLER[i] ? 'vur' : ''}">${q}</td>`).join('')}</tr></table>` : ''}
+      ${x.id === 'rehost' ? `<label class="sat" style="margin-top:12px">Lobide kaç kişi olacak? <input type="text" id="kisi" value="${D.kisi}"></label>` : ''}
+      <h3>Ne yapmalı?</h3>${e ? `<p>${k(e.baslik)} ${k(e.neden)}</p><div class="dug"><button class="d ana" data-s="duzelt">Düzelt bölümüne git</button></div>` : bk ? `<p>"${k(bk.baslik)}" emrini yaptığını söyledin. Yeniden ölç, düzelip düzelmediğini görelim.</p>` : `<p>${x.durum === null ? 'Önce ölç.' : x.durum ? 'Bunun için yapabileceğin ayrı bir iş yok; önce Düzelt bölümündeki emirleri bitir.' : 'Hiçbir şey, böyle iyi.'}</p>`}
+      ${x.id === 'hiz' && kr.length > 1 ? `<h3 class="alt">Hangi ayarla ne kadar hızlısın?</h3><table><tr><th>Ayar</th><th class="r">Dakikada gün</th><th class="r">Fark</th></tr>${kr.map((q, i) => `<tr><td>${k(q.ad)}</td><td class="r">${sayi(q.hiz, 1)}</td><td class="r">${i ? (q.fark >= 0 ? '+' : '−') + '%' + sayi(Math.abs(q.fark), 1) : 'ilk hâlin'}</td></tr>`).join('')}</table><p class="sonuk">%3'ten küçük farkları sayma, ölçüm oynaması olabilir.</p>` : ''}
+      ${x.id === 'hiz' && g.length ? `<h3 class="alt">Ölçümlerin</h3><table><tr><th>Ne zaman</th><th>Kayıt tarihi</th><th>Ayar</th><th class="r">Dakikada gün</th></tr>${g.map(q => `<tr><td>${k(q.zaman)}</td><td>${k(q.bas)}${q.tekli ? '' : ' (çok oyunculu, sayılmaz)'}</td><td>${k(kurAdi(q))}</td><td class="r">${sayi(q.hiz, 1)}</td></tr>`).join('')}</table>` : ''}
+      <div class="dug" style="margin-top:18px"><button class="d" data-k="kopyala" ${sis ? '' : 'disabled'}>Raporumun tamamını kopyala</button><button class="d" data-k="dosya" ${sis ? '' : 'disabled'}>Dosyaya kaydet</button></div></div></section>`;
+  },
+  lobi() {
+    const kod = kodum(), ben = kod ? kodOku(kod).iyi[0] : null, tam = ben ? [...D.lobi.filter(x => x.ad !== ben.ad), ben] : D.lobi, L = lobi(tam, D.host || (ben ? ben.ad : ''), D.kisi), h = L.host, E = lobiEmir(L, D.kisi), H = x => x ? `<b class="${x}">${x}</b>` : '<span class="sonuk">?</span>', v = [...L.v].sort((a, b) => (b === h) - (a === h) || b.hiz - a.hiz);
+    lobiSon = L;
+    return `<section><h2>Kodları topla</h2><div class="ic"><h3 class="alt">1. Kendini ölç</h3><p>${ben ? 'Tamam. Sonucun listeye kendiliğinden girdi.' : 'Önce Ölç bölümünden iki testi yap, sonra adını yaz.'}</p>${kodAlan()}
+      <div class="dug"><button class="d" data-k="kodum" ${kod ? '' : 'disabled'}>Kodumu kopyala</button></div><p class="sonuk kck" style="margin-top:6px">Oyuncular bunu "Host'un kodu" kutusuna yapıştırır, sana göre hızlarını görür.</p>
+      <h3 class="alt">2. Gelen kodları yapıştır</h3><p>Hepsini birden, mesajlarıyla birlikte yapıştırabilirsin. Kodu ben ayıklarım.</p><textarea id="kodlar" placeholder="AXG1... ile başlayan kodlar"></textarea><div class="dug"><button class="d" data-k="ekle">Lobiye ekle</button>${D.lobi.length ? '<button class="d" data-k="bosalt">Listeyi boşalt</button>' : ''}</div></div></section>
+      <section><h2>Kararın<small>${tam.length ? tam.length + ' kişi' : ''}</small></h2><div class="ic">${E.length ? E.map((e, i) => `<div class="emir"><div class="no">${i + 1}</div><div><h3>${k(e.baslik)}</h3><p>${k(e.neden)}</p>${e.dugmeler.length ? `<div class="dug">${e.dugmeler.map(x => `<button class="d" data-k="${k(x.k)}">${k(x.t)}</button>`).join('')}</div>` : ''}</div></div>`).join('') : '<p>Kodlar gelince burada sana sırayla ne yapacağın yazacak: hangi hızda oynatacağın, kimin host olacağı, kime ne söyleyeceğin.</p>'}
+      ${tam.length ? `<h3 class="alt">Lobidekiler</h3><table class="lb"><tr><th>Ad</th><th class="r">Dakikada gün</th><th class="r">Host'a göre</th><th>Hızı</th><th>İnterneti</th><th>Host olursa bekleme</th><th></th></tr>${v.map(x => `<tr class="${x === h ? 'hst' : ''}"><td>${k(x.ad)}</td><td class="r">${x.hiz > 0 ? sayi(x.hiz) : '–'}</td><td class="r">${x === h ? 'host' : varMi(x.r) ? '%' + sayi(x.r) : '–'}</td><td>${H(x.hizH)}</td><td>${H(x.netH)}</td><td>${x.host ? sn(x.host.sn) : '–'}</td><td class="r"><button class="d kucukd" data-k="hostyap|${k(x.ad)}" ${x === h ? 'disabled' : ''}>Host yap</button>${ben && x.ad === ben.ad ? '' : ` <button class="d kucukd" data-x="${k(x.ad)}">Çıkar</button>`}</td></tr>`).join('')}</table>
+      <p class="sonuk kck" style="margin-top:8px">Dakikada gün: bilgisayarın 5x'te ilerletebildiği oyun günü. Host'a göre: %100 yetişir, altı geride kalır. Bekleme: o kişi host olursa oyunu yeniden kurduğunda ${D.kisi} kişinin kaydı indirmesi en az bu kadar sürer.</p><label class="sat" style="margin-top:8px">Lobide kaç kişi olacak? <input type="text" id="kisi" value="${D.kisi}"></label>` : ''}</div></section>`;
+  }
+};
+let lobiSon = null, rpSonra = false, basaDon = false; const sn = v => v >= 60 ? `${Math.floor(v / 60)} dk ${Math.round(v % 60)} sn` : `${Math.round(v)} sn`;
+
+function girisYaz() {
+  const H = [['Ne işe yarar?', HOST ? 'Lobideki bilgisayarların ve internetlerin 5x\'e yetişip yetişmediğini ölçüp karşılaştırır. Hangi hızda oynatacağını, kimin host olacağını ve kime ne söyleyeceğini sana sırayla yazar.' : 'Bilgisayarının ve internetinin HOI4 çok oyunculuya yetişip yetişmediğini ölçer. Yetişmiyorsa ne yapacağını sırayla söyler, yapabildiklerini senin yerine yapar.'], ['Neyi değiştirir?', 'Windows güç ayarı ve HOI4 grafik ayarı gibi, yalnız senin bastıklarını. Her değişiklikten önce eski değer saklanır, istediğin an geri alırsın.'], ['Neye dokunmaz?', 'Oyunun içine girmez, hile aramaz. Antivirüsüne, VPN\'ine ve DNS ayarına el sürmez.'], ['Neyi görür, nereye gönderir?', 'Donanımını, açık programların adını ve HOI4\'ün kayıt dosyalarını okur. Bunlar bilgisayarından çıkmaz; host\'a yalnız senin kopyalayıp attığın kod gider. İnternet testi Cloudflare\'in hız sunucusuna bağlanır.'], ['Bilmen gerekenler', 'Düşük not ceza sebebi değildir. Ölçümler yaklaşıktır. Program garanti vermez; Paradox\'un ya da Valve\'ın resmî ürünü değildir.']];
+  $('giris').innerHTML = `<div class="sol">${MUHUR}<p class="ure">Bu program<b>Noyan Tukhachevsky</b>tarafından üretilmiştir.</p></div>
+    <div class="sag"><h1>${hakkinda ? '/*AD*/' : 'Başlamadan önce oku'}</h1><div class="metin">${H.map(([a, b]) => `<h3>${a}</h3><p>${b}</p>`).join('')}</div><div class="onay">${hakkinda ? '<span class="sonuk">Sürüm /*SURUM*/</span><button class="d ana" data-k="giriskapat">Geri dön</button>' : '<label><input type="checkbox" id="anladim"> Okudum, anladım.</label><button class="d ana" id="gir" data-k="gir" disabled>Programa gir</button>'}</div></div>`;
+}
+function rapor() {
+  const o = benimHiz(), H = hukum(o, D.net, HOST), L = ['/*AD*/ /*SURUM*/ raporu', new Date().toLocaleString('tr-TR'), '', `${HOST ? hosteUygun() || '?' : H.harf || '?'}  ${H.baslik} ${H.metin}`, ''];
+  if (sis) L.push(`${sis.islemci}, ${sayi(sis.ramGB)} GB RAM, ${sis.ekran}, ${sis.windows}${sis.surum ? `, HOI4 ${sis.surum} (${sis.saglama})` : ''}`, '');
+  L.push('Değerler', ...degerler(D, sis, o, HOST).map(x => `  ${x.ad}: ${x.deger}${x.durum === null ? '' : ` (${['iyi', 'idare eder', 'kötü'][x.durum]})`}`));
+  if (D.oyunlar.length) L.push('', 'Hız ölçümleri', ...D.oyunlar.slice(-8).map(x => `  ${x.zaman}  ${x.bas} > ${x.son}  ${sayi(x.hiz, 1)} gün/dk  ${kurAdi(x)}  ${x.nokta} nokta${x.tekli ? '' : '  çok oyunculu'}`));
+  if (HOST && D.islemci) { const g = guvenim(); L.push('', `Güvenilirlik (işlemci ${sayi(D.islemci.is, 1)} / ${sayi(D.islemci.ns, 1)} ns, güç ${sayi(g.guc)})`, ...g.satir.map(x => `  ${x.kisi} kişi: bilgisayar ${x.pc === null ? '?' : sayi(x.pc)}, internet ${x.net === null ? '?' : sayi(x.net)}, genel ${x.genel === null ? '?' : `${sayi(x.genel)} ${puanHarf(x.genel)}`}`)); }
+  if (D.kiyas) L.push('', `Oyun modu denemesi: %${sayi(D.kiyas.kazanc, 1)} (oynama ${sayi(D.kiyas.belirsizlik, 1)}), turlar ${(D.kiyas.hizlar || []).join(' ')}`);
+  const e = emirListe().yap; if (e.length) L.push('', 'Yapılacaklar', ...e.map((x, i) => `  ${i + 1}. ${x.baslik} ${x.neden}`)); return L.join('\r\n');
+}
+function ciz() {
+  if (!yuklendi) return; const gir = !D.anlasildi || hakkinda; $('giris').hidden = !gir; $('uyg').inert = gir; if (gir) { if (!$('giris').innerHTML) girisYaz(); if (!D.anlasildi) return; } else $('giris').innerHTML = '';
+  const a = document.activeElement, id = a && a.id, yer = id && a.selectionStart, kay = [...document.querySelectorAll('main .ic')].map(x => x.scrollTop), ayni = $('ana').className === sek, tk = $('kodlar') && $('kodlar').value;
+  $('nav').innerHTML = SEK.map(([i, ad], n) => `<button role="tab" id="s-${i}" aria-selected="${i === sek}" data-s="${i}" title="F${n + 1}">${ad}</button>`).join('');
+  $('amac').innerHTML = `<h1>${AMAC[sek][0]}</h1><p>${AMAC[sek][1]}</p>`; $('ana').className = sek; $('ana').innerHTML = EKRAN[sek](); if (ayni) document.querySelectorAll('main .ic').forEach((x, i) => x.scrollTop = i === 0 && basaDon ? 0 : kay[i] || 0); basaDon = false;
+  if (tk && $('kodlar')) $('kodlar').value = tk;
+  $('h4').textContent = is === 'oyun' ? 'Oyun hızını ölçüyorum' : is === 'islemci' ? 'İşlemcini ölçüyorum' : is === 'net' ? 'İnternetini ölçüyorum' : is === 'kiyas' ? 'Oyun modunu deniyorum' : iz ? 'Nöbetteyim' : sis && sis.hoi4 ? 'HOI4 açık' : '';
+  if (id && $(id)) { $(id).focus(); if (yer != null && $(id).type === 'text') $(id).setSelectionRange(yer, yer); }
+}
+const TS = { islemci: 'guven', net: 'olc', oyun: 'olc', kiyas: 'duzelt', rpk: 'rp' };
+function komut(c) {
+  const [a, v] = [c.split('|')[0], c.slice(c.indexOf('|') + 1)];
+  if (a === 'gir') { D.anlasildi = METIN_NO; kaydet(); $('giris').innerHTML = ''; return ciz(); }
+  if (a === 'hakkinda') { hakkinda = true; $('giris').innerHTML = ''; return ciz(); } if (a === 'giriskapat') { hakkinda = false; return ciz(); }
+  if (a === 'guven') { sek = 'guven'; guvenAdim = 1; hata.guven = hata.net = ''; canli = null; yolla('islemci'); return ciz(); }
+  if (a === 'nasil') { acik[v] = !acik[v]; return ciz(); } if (a === 'yaptim') { D.yapilan[v] = Date.now(); kaydet(); return ciz(); } if (a === 'yapmadim') { delete D.yapilan[v]; kaydet(); return ciz(); }
+  if (a === 'modac') { v.split(',').forEach(x => D.mod[x] = true); kaydet(); modYolla(); mesaj('Oyun modu açıldı. HOI4 açılınca devreye girer.'); return ciz(); }
+  if (a === 'modkapa') { D.mod.guc = D.mod.oncelik = false; kaydet(); modYolla(); mesaj('Oyun modu kapandı.'); return ciz(); }
+  if (a === 'hostyap') { D.host = v; kaydet(); return ciz(); } if (a === 'mesaj') { const L = lobiSon, x = L && L.v.find(y => y.ad === v); return x && yolla('kopyala|' + oyuncuMesaji(x, L.host)); }
+  if (a === 'sinirmesaj') { const o = benimHiz(); return yolla(`kopyala|Bilgisayarım 5x'te host'un %${sayi(o.r)} hızında kalıyor, ayarların hepsini denedim. ${o.kaldirir}x oynarsak yetişiyorum.`); }
+  if (a === 'kodum') return yolla('kopyala|`' + kodum() + '`'); if (a === 'kopyala' || a === 'dosya') return yolla(a + '|' + rapor());
+  if (a === 'bosalt') { D.lobi = []; D.host = ''; kaydet(); return ciz(); }
+  if (a === 'ekle') { const r = kodOku($('kodlar').value); for (const x of r.iyi) D.lobi = [...D.lobi.filter(y => y.ad !== x.ad), x].slice(-64); if (r.iyi.length) { $('kodlar').value = ''; kaydet(); } mesaj(r.iyi.length || r.bozuk ? `${r.iyi.length} kod eklendi${r.bozuk ? `, ${r.bozuk} kod eksik kopyalanmış, yeniden iste` : ''}.` : 'Yapıştırdığın yazıda kod bulamadım.'); return ciz(); }
+  if (a === 'hazirla') { const l = Object.keys(kapSec || {}).filter(x => kapSec[x] && (sis.programlar || []).some(y => y.ad === x)); if (l.length) { hazirlaBekle = true; yolla('kapat|' + l.join(';')); return ciz(); } hata.rpk = ''; return yolla('rpk'); }
+  if (a === 'dur') { mesaj('Test durduruluyor.'); return yolla('dur'); }
+  if (a === 'kapat') mesaj('Programlara kapanmalarını söyledim.'); if (a.startsWith('grafik') || a.startsWith('tek')) not = null;
+  if (TS[a]) { sek = TS[a]; hata[a] = ''; canli = null; } yolla(c); ciz();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.v) secili = b.dataset.v; if (b.dataset.s) { sek = b.dataset.s; not = null; return ciz(); } if (b.dataset.v) return ciz();
+  if (b.dataset.x) { D.lobi = D.lobi.filter(x => x.ad !== b.dataset.x); if (D.host === b.dataset.x) D.host = ''; kaydet(); return ciz(); } if (b.dataset.k) komut(b.dataset.k);
+});
+document.addEventListener('change', e => { const t = e.target; if (t.id === 'anladim') { $('gir').disabled = !t.checked; return; } if (t.dataset.p) { kapSec[t.dataset.p] = t.checked; return; } if (t.dataset.m) { D.mod[t.dataset.m] = t.checked; kaydet(); modYolla(); ciz(); } });
+document.addEventListener('focusin', e => { if (e.target.id === 'ref') e.target.select(); });
+document.addEventListener('input', e => {
+  const i = e.target.id, t = e.target.value; if (i === 'ad') D.ad = temizAd(t); else if (i === 'kisi') D.kisi = Math.min(64, Math.max(1, Math.round(parseFloat(t)) || 1));
+  else if (i === 'ref') { const kd = kodOku(t).iyi[0], v = parseFloat(t.replace(',', '.')); if (kd) { if (kd.hiz > 0) { D.ref = kd.hiz; mesaj(`Host ${kd.ad}, dakikada ${sayi(kd.hiz)} gün.`); } else mesaj('Bu kodda hız yok. Host önce hız testini yapmalı.'); } else if (!t.trim()) D.ref = 0; else if (/^[\d.,\s]+$/.test(t)) D.ref = v || 0; else return; } else return;
+  clearTimeout(ciz.z); ciz.z = setTimeout(() => { kaydet(); if (i === 'ref' && document.activeElement) document.activeElement.blur(); ciz(); }, i === 'ref' && kodOku(t).iyi[0] ? 50 : 800);
+});
+document.addEventListener('keydown', e => { const i = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'].indexOf(e.key); if (i >= 0) { e.preventDefault(); if (SEK[i] && D.anlasildi && !hakkinda) { sek = SEK[i][0]; ciz(); } } else if (e.ctrlKey && e.key === 'r') e.preventDefault(); });
+window.chrome.webview.addEventListener('message', e => {
+  const m = e.data;
+  if (m.t === 'kayit') { yuklendi = true; try { if (m.veri) { const v = JSON.parse(m.veri); if (Array.isArray(v.oyunlar)) D = { ...D, ...v, mod: { ...D.mod, ...(v.mod || {}) }, yapilan: v.yapilan || {} }; } } catch { mesaj('Eski sonuçlar okunamadı.'); } modYolla(); }
+  else if (m.t === 'sistem') { sis = m; if (kapSec) kapSec = { ...Object.fromEntries((m.programlar || []).map(x => [x.ad, x.mb > 700 || x.cpu > 3])), ...kapSec }; }
+  else if (m.t === 'basladi') { is = m.is; canli = null; }
+  else if (m.t === 'islemciSonuc') { D.islemci = { is: m.is, ns: m.ns, oynama: m.oynama }; kaydet(); }
+  else if (m.t === 'bitti') { is = ''; canli = null; if (guvenAdim) { if (guvenAdim === 1 && m.is === 'islemci' && !m.durduruldu && !hata.guven) { guvenAdim = 2; yolla('net'); } else guvenAdim = 0; } if (m.durduruldu) mesaj('Test durduruldu.'); }
+  else if (TS[m.t]) { canli = m; if (sek !== TS[m.t] && !(sek === 'guven' && guvenAdim)) return; }
+  else if (m.t === 'mod') { mod = m; if (sis) sis.hoi4 = m.hoi4; }
+  else if (m.t === 'kiyasSonuc') { D.kiyas = m; const y = kiyasIyi(m); D.mod.guc = y && m.guc; D.mod.oncelik = y; kaydet(); modYolla(); }
+  else if (m.t === 'kur') { if (sis) { sis.kur = m.kur; sis.eski = m.eski; sis.kurDegisti = m.kurDegisti; } not = m; basaDon = true; if (m.hata && sek !== 'duzelt') sek = 'duzelt'; else if (sek !== 'duzelt') mesaj(m.metin); }
+  else if (m.t === 'tek') { if (sis) { sis[m.ne + 'Yapildi'] = m.yapildi; sis.dvrAcik = m.dvrAcik; } not = { hata: m.hata, metin: m.hata ? 'Bu ayarı değiştiremedim, hiçbir şey bozulmadı.' : m.yapildi ? 'Yaptım. HOI4\'ün sonraki açılışında geçerli olur.' : 'Eski hâline döndürdüm.' }; basaDon = true; if (sek !== 'duzelt') mesaj(not.metin); }
+  else if (m.t === 'kapandi') { if (m.kalan.length) mesaj(`${m.kalan.length} program kapanmadı. Sana soru sormuş olabilir, ekrana bak.`); else if (m.kapanan.length) mesaj(`${m.kapanan.length} program kapandı.`); if (hazirlaBekle) { hazirlaBekle = false; yolla('rpk'); rpSonra = true; } else yolla('sistem'); }
+  else if (m.t === 'rpkSonuc') { rpk = m; if (rpSonra) { rpSonra = false; setTimeout(() => yolla('sistem'), 800); } }
+  else if (m.t === 'izle') { if (m.bitti) { iz = null; if (m.sure > 60) D.izler = [...D.izler, m].slice(-8); kaydet(); } else iz = m; if (sek !== 'rp') return; }
+  else if (m.t === 'netSonuc') { D.net = m; D.netAn = Date.now(); D.netZaman = new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }); kaydet(); }
+  else if (m.t === 'oyunSonuc') { m.an = Date.now(); D.oyunlar = [...D.oyunlar, m].slice(-60); if (sis && m.kur) sis.kur = m.kur; kaydet(); }
+  else if (m.t === 'hata') hata[m.nerede] = m.metin; else if (m.t === 'bilgi') return mesaj(m.metin);
+  ciz();
+});
+ yolla('hazir');
+</script></body></html>
