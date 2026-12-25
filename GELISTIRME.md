@@ -29,3 +29,6 @@ Logo: `logo/ciz.py` SVG'leri hesaplar, `logo/ikon.py` PNG'leri ve `src/axg.ico`'
 Oyuncu terim bilmez. Her emir ne yapılacağını, neden gerektiğini ve oyunda neyi değiştireceğini söyler. Programın yapabildiği iş düğmeyle, yapamadığı adım adım anlatılır. Antivirüs, VPN ve DNS için kapat ya da değiştir denmez.
 
 Yazı tipleri: Sofia Sans, Besley (SIL OFL, `ui/font`). `sdk/`: Microsoft WebView2.
+
+## Sürüm çıkarma
+`src/main.cpp` içindeki `SURUM` ve `src/axg.rc` içindeki sürüm artırılır, `main`'e gönderilir. GitHub derler ve taslak indirme sayfasını hazırlar; taslak elle yayınlanır.
