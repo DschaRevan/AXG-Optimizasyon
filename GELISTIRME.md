@@ -1,4 +1,4 @@
-# AXG Optimizasyon ve AXG Host 1.3
+# AXG Optimizasyon ve AXG Host 1.3.1
 
 Aynı kaynaktan iki program: `AXG.exe` oyuncu için (ölçer, düzeltir, sonuç kodu verir), `AXG-Host.exe` host için (hepsi + lobi tablosu, host'luk puanı). Fark: `-DAXG_HOST` ve arayüzde `HOST`. İkisi aynı veri klasörünü kullanır, aynı anda açılmaz. Tek exe, kurulum istemez. Oyuna DLL sokmaz, belleğini okumaz, tuş basmaz.
 

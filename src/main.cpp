@@ -9,7 +9,7 @@
 #include "WebView2.h"
 #include "sistem.hpp"
 #include "duzelt.hpp"
-#define SURUM L"1.3"
+#define SURUM L"1.3.1"
 #ifdef AXG_HOST
 #define PROGRAM L"AXG Host"
 #else

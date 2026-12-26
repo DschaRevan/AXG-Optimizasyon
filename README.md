@@ -33,7 +33,18 @@ Exe'ler bu depodaki koddan GitHub'da derlenir. Parmak izini [SHA256.txt](SHA256.
 
     certutil -hashfile AXG.exe SHA256
 
-Exe'ler şu an imzasız. Windows "bilinmeyen yayıncı" uyarısı verebilir.
+## Windows "bilinmeyen yayıncı" uyarısı verirse
+Uyarı virüs bulunduğu anlamına gelmez. Program yeni ve dijital imzası yok, Windows onu henüz tanımıyor.
+
+1. Dosyayı yalnız bu sayfadan indir. Discord'dan ya da başka siteden gelen kopyayı açma.
+2. Tarayıcı indirmeyi bekletirse indirme listesinde **Sakla** seçeneğini seç.
+3. Yukarıdaki parmak izini karşılaştır. Tutmuyorsa açma.
+4. Tutuyorsa mavi pencerede **Ek bilgi**, sonra **Yine de çalıştır** de.
+
+Antivirüsünü ya da Windows korumasını kapatma. Antivirüsün bir virüs adı söylerse ya da "Yine de çalıştır" çıkmazsa programı açma, bize yaz.
+
+## Kaldırma
+Önce programın içinden değiştirdiğin ayarları geri al. Sonra exe'yi ve `%LOCALAPPDATA%\AXG Optimizasyon` klasörünü sil. Başka bir yere dosya koymaz.
 
 ## Notlar hakkında
 Düşük not ceza sebebi değildir. Harf sınırlarının çoğu başlangıç tahminidir, gerçek ölçümlerle düzeltilir.
