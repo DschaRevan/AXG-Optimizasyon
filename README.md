@@ -8,8 +8,8 @@ HOI4 çok oyunculu lobilerde bilgisayarın ve internetin oyuna yetişip yetişme
 
 | Dosya | Kim için |
 |---|---|
-| [**AXG.exe**](https://github.com/DschaRevan/AXG-Optimizasyon/raw/main/AXG.exe) | Oyuncular |
-| [**AXG-Host.exe**](https://github.com/DschaRevan/AXG-Optimizasyon/raw/main/AXG-Host.exe) | Yalnız host. Aynı program, üstüne lobi ekranı ve güvenilirlik testi |
+| [**AXG.exe**](https://github.com/DschaRevan/AXG-Optimizasyon/releases/latest/download/AXG.exe) | Oyuncular |
+| [**AXG-Host.exe**](https://github.com/DschaRevan/AXG-Optimizasyon/releases/latest/download/AXG-Host.exe) | Yalnız host. Aynı program, üstüne lobi ekranı ve güvenilirlik testi |
 
 Kurulum yok. İndirip açman yeter.
 
