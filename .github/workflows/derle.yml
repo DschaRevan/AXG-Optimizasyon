@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           S="v$(sed -n 's/^#define SURUM L"\(.*\)"/\1/p' src/main.cpp)"; cd cikti
-          { echo '**AXG.exe** oyuncular için, **AXG-Host.exe** yalnız host için. Kurulum yok, indirip aç.'; echo; echo "Bu depodaki \`${GITHUB_SHA:0:7}\` kodundan GitHub'da derlendi. Parmak izi (SHA-256):"; echo '```'; cat SHA256.txt; echo '```'; } > ../not.md
+          { echo '**AXG.exe** oyuncular için, **AXG-Host.exe** yalnız host için. Kurulum yok, indirip aç.'; echo; echo "Bu depodaki \`${GITHUB_SHA:0:7}\` kodundan GitHub'da derlendi. Parmak izi (SHA-256):"; echo '```'; cat SHA256.txt; echo '```'; echo; echo "Windows uyarısı, kaldırma ve ne yaptığı: [README](https://github.com/${GITHUB_REPOSITORY}#readme). [Code signing policy](https://github.com/${GITHUB_REPOSITORY}/blob/main/CODE_SIGNING_POLICY.md)."; } > ../not.md
           D=$(gh release list --repo "$GITHUB_REPOSITORY" --json tagName,isDraft --jq ".[]|select(.tagName==\"$S\")|.isDraft")
           if [ "$D" = false ]; then echo "$S yayında, dokunulmadı. Yeni sürüm için SURUM değerini artır."; exit 0; fi
           if [ "$D" = true ]; then gh release delete "$S" --repo "$GITHUB_REPOSITORY" --yes; fi

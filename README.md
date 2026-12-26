@@ -2,6 +2,8 @@
 
 HOI4 çok oyunculu lobilerde bilgisayarın ve internetin oyuna yetişip yetişmediğini ölçer, yetişmiyorsa ne yapacağını sırayla söyler. Windows 10 ve 11 içindir.
 
+*English: AXG measures whether a PC and its internet connection can keep up in Hearts of Iron IV multiplayer, explains what to fix, and applies reversible settings only when the user asks. AXG-Host adds a lobby planner for the host. Windows 10/11, no installation, no telemetry.*
+
 ## İndir
 
 | Dosya | Kim için |
@@ -49,4 +51,7 @@ Antivirüsünü ya da Windows korumasını kapatma. Antivirüsün bir virüs ad�
 ## Notlar hakkında
 Düşük not ceza sebebi değildir. Harf sınırlarının çoğu başlangıç tahminidir, gerçek ölçümlerle düzeltilir.
 
-Yapımcı: Noyan Tukhachevsky. Paradox Interactive ya da Valve ile bağlantısı yoktur. Derlemek için: [GELISTIRME.md](GELISTIRME.md). Hazır alınan parçalar: [UCUNCU-TARAF.md](UCUNCU-TARAF.md).
+## Lisans ve imza
+Kod [MIT lisansıyla](LICENSE) açıktır. Hazır alınan parçalar kendi lisanslarındadır: [UCUNCU-TARAF.md](UCUNCU-TARAF.md). İmza ve gizlilik: [Code signing policy](CODE_SIGNING_POLICY.md).
+
+Yapımcı: Noyan Tukhachevsky. Paradox Interactive ya da Valve ile bağlantısı yoktur. Derlemek için: [GELISTIRME.md](GELISTIRME.md).
